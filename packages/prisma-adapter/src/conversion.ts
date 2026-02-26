@@ -355,9 +355,9 @@ function toJson(json: string): string {
  * BYTEA - arbitrary raw binary strings
  */
 
-const parsePgBytes = (x: string): Uint8Array => {
+const parsePgBytes = (x: string): number[] => {
   const hexString = x.slice(2);
-  return Uint8Array.from({ length: hexString.length / 2 }, (_, idx) =>
+  return Array.from({ length: hexString.length / 2 }, (_, idx) =>
     Number.parseInt(hexString.substring(idx * 2, (idx + 1) * 2), 16)
   );
 };
@@ -366,9 +366,9 @@ const parsePgBytes = (x: string): Uint8Array => {
  * BYTEA_ARRAY - arrays of arbitrary raw binary strings
  */
 function normalizeByteaArray(x: string) {
-  return parseArray(x).map((x: string): Uint8Array => {
+  return parseArray(x).map((x: string): number[] => {
     const hexString = x.slice(2);
-    return Uint8Array.from({ length: hexString.length / 2 }, (_, idx) =>
+    return Array.from({ length: hexString.length / 2 }, (_, idx) =>
       Number.parseInt(hexString.substring(idx * 2, (idx + 1) * 2), 16)
     );
   });
@@ -379,7 +379,7 @@ function normalizeByteaArray(x: string) {
  * currently send a parsed Buffer or ArrayBuffer across JS to Rust
  * boundary.
  */
-function convertBytes(serializedBytes: string): Uint8Array {
+function convertBytes(serializedBytes: string): number[] {
   return parsePgBytes(serializedBytes);
 }
 
